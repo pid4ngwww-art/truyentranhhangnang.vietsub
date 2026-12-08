@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đọc Usogui Vietsub - TTHN QD4</title>
+  <meta name="description" content="Đọc truyện tranh Usogui (Kẻ Nói Dối) Vietsub bản dịch bởi QD4 tại TTHN QD4.">
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #121212; color: #ffffff; margin: 0; }
+    header { background-color: #1f1f1f; padding: 15px; text-align: center; font-size: 20px; font-weight: bold; }
+    header a { color: #ff4757; text-decoration: none; }
+    .container { padding: 15px; max-width: 650px; margin: 0 auto; }
+    .thong-tin { display: flex; gap: 15px; margin-bottom: 20px; background-color: #1f1f1f; padding: 15px; border-radius: 8px; border: 1px solid #333; }
+    .thong-tin img { width: 100px; height: 140px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+    .chi-tiet h1 { margin: 0 0 8px 0; font-size: 18px; color: #ff4757; }
+    .chi-tiet p { margin: 4px 0; font-size: 13px; color: #ccc; line-height: 1.5; }
+    .tom-tat-bo { font-size: 12px; color: #b2bec3; margin-top: 8px; border-top: 1px dashed #444; padding-top: 6px; }
+    h2 { font-size: 16px; border-left: 4px solid #ff4757; padding-left: 8px; }
+    .danh-sach-chap { display: flex; flex-direction: column; gap: 10px; }
+    .item-chap { background-color: #1f1f1f; padding: 14px 15px; border-radius: 6px; color: #fff; font-weight: bold; cursor: pointer; border: 1px solid #333; text-align: left; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+    .item-chap:hover { background-color: #2a2a2a; }
+    .khung-doc { display: none; text-align: center; margin-top: 15px; }
+    .khung-doc img { width: 100%; display: block; margin-bottom: 8px; border-radius: 4px; }
+    .tom-tat-chap { font-size: 14px; color: #ccc; background: #1f1f1f; padding: 12px; margin-bottom: 15px; border-radius: 6px; font-style: italic; text-align: justify; line-height: 1.6; border-left: 3px solid #ff4757; }
+    .noi-dung-chu { text-align: justify; font-size: 17px; line-height: 1.8; color: #e0e0e0; white-space: pre-line; background: #1f1f1f; padding: 15px; border-radius: 8px; }
+    .dieu-huong { display: flex; justify-content: space-between; gap: 8px; margin: 20px 0; }
+    .nut { background-color: #ff4757; color: white; padding: 10px 14px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .nut:disabled { background-color: #444; color: #888; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <header><a href="index.html">← TTHN - QD4</a></header>
+
+  <div class="container">
+    <!-- PHẦN 1: THÔNG TIN & DANH SÁCH CHAP -->
+    <div id="man-hinh-muc-luc">
+      <div class="thong-tin">
+        <img id="bia-truyen" src="" alt="Usogui Vietsub">
+        <div class="chi-tiet">
+          <h1 id="ten-truyen">...</h1>
+          <p><strong>Tác giả:</strong> <span id="tac-gia">...</span></p>
+          <p><strong>Thể loại:</strong> <span id="the-loai">...</span></p>
+          <p style="font-size: 12px; line-height: 1.5; color: #b2bec3;">
+            <strong>Dịch / Proof / Clean-Redraw / Typeset:</strong> QD4
+          </p>
+          <p><strong>Trạng thái:</strong> Đang dịch (Vietsub)</p>
+          <p class="tom-tat-bo" id="tom-tat-truyen"></p>
+        </div>
+      </div>
+
+      <h2>DANH SÁCH CHƯƠNG</h2>
+      <div class="danh-sach-chap" id="list-chap"></div>
+    </div>
+
+    <!-- PHẦN 2: KHUNG ĐỌC TRUYỆN -->
+    <div id="man-hinh-doc" class="khung-doc">
+      <div class="dieu-huong">
+        <button class="nut" onclick="quayLaiMucLuc()">☰ Mục lục</button>
+        <button class="nut btn-truoc" onclick="chuyenChap(-1)">← Chap trước</button>
+        <button class="nut btn-sau" onclick="chuyenChap(1)">Chap sau →</button>
+      </div>
+      <h3 id="tieu-de-chap" style="color: #ff4757;"></h3>
+      <div id="noi-dung-tranh"></div>
+      <div class="dieu-huong">
+        <button class="nut" onclick="quayLaiMucLuc()">☰ Mục lục</button>
+        <button class="nut btn-truoc" onclick="chuyenChap(-1)">← Chap trước</button>
+        <button class="nut btn-sau" onclick="chuyenChap(1)">Chap sau →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const thongTinTruyen = {
+      ten: "(Usogui)",
+      tacGia: "Toshio Sako",
+      theLoai: "Psychological, Seinen, Gambling, Thriller, Action, Psychological",
+      bia: "https://i.postimg.cc/QNbbNKf5/Tumblr-1e5d2777462111231186b745bbd5b84b-2a9d8b38-1280.webp",
+      tomTat: "Câu chuyện xoay quanh Baku Madarame, một thiên tài cờ bạc được biết đến với biệt danh 'Usogui' (Kẻ ăn lời nói dối). Baku dấn thân vào những canh bạc đỉnh cao, nơi người chơi phải cược cả mạng sống của mình để đối đầu với Kakerou - một tổ chức trọng tài ngầm kiểm soát thế giới cờ bạc."
+    };
+
+    const danhSachChap = [
+      {
+        ten: "Chương 1: Kẻ ăn lời nói dối",
+        tomTat: "Tóm tắt chap 1: Baku Madarame gặp gỡ Kaji Takaomi, một thanh niên đang sa cơ lỡ vận vì nợ nần cờ bạc. Baku quyết định giúp Kaji bằng cách tham gia vào một trò chơi lừa đảo tại sòng bạc ngầm để lật tẩy tên trùm tại đây, mở đầu cho chuỗi hành trình điên rồ sau này.",
+        anh: [
+          "https://i.postimg.cc/9MGDpkxs/bia999.png",
+          "https://i.postimg.cc/5NTcNrtp/Khong-Co-Tieu-De140-20260920115126.png",
+          "https://i.postimg.cc/VLT42rsm/142-20260920135850.png",
+          "https://i.postimg.cc/LsTmyMtC/Khong-Co-Tieu-De143-20260920142526.png",
+          "https://i.postimg.cc/2SRRmCn3/trang1.png",
+          "https://i.postimg.cc/SxFFqmc8/trang2.png",
+          "https://i.postimg.cc/vZFFMG51/trang3.png",
+          "https://i.postimg.cc/SxFFqmc9/trang4.png",
+          "https://i.postimg.cc/8zQQDTL6/trang5.png",
+          "https://i.postimg.cc/6pn0JXhs/trang6.png",
+          "https://i.postimg.cc/PxRZv3Mc/IMG-20260920-183551.jpg",
+          "https://i.postimg.cc/FH3Z54xF/trang8.png",
+          "https://i.postimg.cc/mgCwfsSL/trang9.png",
+          "https://i.postimg.cc/KjwdmXVS/keanloinoidoi.png",
+          "https://i.postimg.cc/zGNr1J1c/ISO.png",
+          "https://i.postimg.cc/13KZmL9K/Milly.png",
+          "https://i.postimg.cc/Z5Lhb1Tc/20260920184635.png",
+          "https://i.postimg.cc/HktCYfp6/lam.png",
+          "https://i.postimg.cc/W17PNQ29/09073684580.png",
+          "https://i.postimg.cc/8khGXF2c/21000000000000000000000000.png",
+          "https://i.postimg.cc/vHhsMJHd/22000000000000.png",
+          "https://i.postimg.cc/65cXwk5w/23006758863.png",
+          "https://i.postimg.cc/fTCNZGTD/24000000000000k.png",
+          "https://i.postimg.cc/15BQPk5y/25-20260920190606000000000000.png",
+          "https://i.postimg.cc/pTX3kZn7/26000000000000000000000000000000000000000000000000000000000000000000000000Daysee.png",
+          "https://i.postimg.cc/76YjXV2D/2700000143-20260920205433.png",
+          "https://i.postimg.cc/LX6GvT1S/Karasu28.png",
+          "https://i.postimg.cc/SsT3PM6b/143-20260920205445002900143-20260920205445.png",
+          "https://i.postimg.cc/mDXJnHYf/30.png",
+          "https://i.postimg.cc/fL2pP9cW/00000000000000000000000031.png",
+          "https://i.postimg.cc/3RSVqvX8/hfsuoncgoirwdjokvduovxawkpbcdinbcsadvjjji32000000000000000000000000143-20260920205445202609202054.png",
+          "https://i.postimg.cc/BbL0Jgpw/33A.png",
+          "https://i.postimg.cc/vTgsGzhp/34B.png",
+          "https://i.postimg.cc/1XnQyHBk/35C.png",
+          "https://i.postimg.cc/cCgSdmhP/36ok.png",
+          "https://i.postimg.cc/Fzd4hZGt/37lac.png",
+          "https://i.postimg.cc/0jMs9fZs/380.png",
+          "https://i.postimg.cc/1XnQyHMZ/399999999.png",
+          "https://i.postimg.cc/XqGbn8xW/40-thgchominhngubichosirocanhahahaha.png"
+        ],
+        chu: ""
+      },
+      {
+        ten: "Chương 2: Ăn tiền vay nặng lãi",
+        tomTat: "Tóm tắt chap 2: Baku đã dàn dựng một màn lừa đảo tâm lý tinh vi bằng vé số giả để thâm nhập vào băng cho vay nặng lãi và giải cứu Kaji. Khi Kaji rơi vào thế kẹt và đối mặt với áp lực từ bọn chúng, Baku xuất hiện đúng lúc, bình tĩnh ứng phó và xoay chuyển tình thế bằng những lập luận sắc bén cùng sự chuẩn bị kỹ lưỡng.",
+        anh: [
+          "https://i.postimg.cc/9MGDpkxs/bia999.png",
+          "https://i.postimg.cc/5yYVf3p1/qid4yse.png",
+          "https://i.postimg.cc/hv6HKFwh/2222222.png",
+          "https://i.postimg.cc/5yTZfcG0/303030303.png",
+          "https://i.postimg.cc/6qcHvTKh/4E.png",
+          "https://i.postimg.cc/QCm6TVDm/5R.png",
+          "https://i.postimg.cc/SRdZMj4V/6T.png",
+          "https://i.postimg.cc/qBxDYDKr/7Y.png",
+          "https://i.postimg.cc/59SKGKz6/8U.png",
+          "https://i.postimg.cc/jq4393fC/9IIIIIIIIII.png",
+          "https://i.postimg.cc/gjLTfGbr/minhvssiro.png",
+          "https://i.postimg.cc/yxf8rXBz/11P.png",
+          "https://i.postimg.cc/90xQNtV5/12A.png",
+          "https://i.postimg.cc/nrdhwYZf/13S.png",
+          "https://i.postimg.cc/x8s1FyYQ/14S.png",
+          "https://i.postimg.cc/x8s1FyYc/15DF.png",
+          "https://i.postimg.cc/90cBBVFr/16G.png",
+          "https://i.postimg.cc/Wzs77jbq/17H.png",
+          "https://i.postimg.cc/0jZ0W3b5/18JJ.png",
+          "https://i.postimg.cc/2yCxxm8B/19KK.png",
+          "https://i.postimg.cc/BbNBYyXS/20L.png",
+          "https://i.postimg.cc/x8g3x7c8/21.png",
+          "https://i.postimg.cc/jqBHt4hR/20k.png",
+          "https://i.postimg.cc/pdZQX4JC/23jpg.png",
+          "https://i.postimg.cc/DzgQyHck/24Casper-Sinclair.png",
+          "https://i.postimg.cc/W4nmbC7R/25-Action-Psychological-Thriller.png",
+          "https://i.postimg.cc/LsTk6wVF/26Evander-Daysee-Narumi-Nguyen-Action-Psychological-Thriller-Yunagi-Abend-d4ng-12045.png",
+          "https://i.postimg.cc/wBV5TZkp/27Nagisa.png",
+          "https://i.postimg.cc/JnzNyxTL/m28.png",
+          "https://i.postimg.cc/3NpF7RS6/2999999999999999999999999999999Goth-girl.png",
+          "https://i.postimg.cc/VsbRXGf6/30000000000000000000.png",
+          "https://i.postimg.cc/xjbRLxfc/312345678930.png"
+        ],
+        chu: ""
+      },
+      {
+        ten: "Chương 3: Cái bẫy thông tin cá nhân",
+        tomTat: "Tóm tắt chap 3: Baku phát hiện ra tiệm đĩa DVD đã lén bán thông tin cá nhân của Kaji khi anh dọn nhà mới. Khi Kaji hoảng hốt đòi đi trả đĩa quá hạn, Baku bình tĩnh đối chất với chủ tiệm, bóc trần sơ hở từ ký tự địa chỉ bị lỗi để ép họ bồi thường 2 triệu Yên.",
+        anh: [
+          "https://i.postimg.cc/9MGDpkxs/bia999.png",
+          "https://i.postimg.cc/FRVK7Dm6/1YT.png",
+          "https://i.postimg.cc/XqNYFd7t/2YIKI.png",
+          "https://i.postimg.cc/Gt3mYGhV/3KKLP.png",
+          "https://i.postimg.cc/kGMg8KXZ/4RTY.png",
+          "https://i.postimg.cc/T123mgYZ/5OL.png",
+          "https://i.postimg.cc/DzDN1Tfz/6OIIOO.png",
+          "https://i.postimg.cc/Pqc71jfz/7PKJ.png",
+          "https://i.postimg.cc/MG4L1SZ0/8PIZ.png",
+          "https://i.postimg.cc/g0573WcK/9ZZZZZ.png",
+          "https://i.postimg.cc/5tGr8V9S/10MKUTYH.png",
+          "https://i.postimg.cc/4dpqbSFS/11.png",
+          "https://i.postimg.cc/8k0MmzLW/12.png",
+          "https://i.postimg.cc/4NHtLR1h/13.png",
+          "https://i.postimg.cc/m21MXWS9/14.png",
+          "https://i.postimg.cc/15V6C1Kq/15.png",
+          "https://i.postimg.cc/kgsK4B0n/16.png",
+          "https://i.postimg.cc/3wwpD3hk/17.png",
+          "https://i.postimg.cc/9ffTqc2r/18.png",
+          "https://i.postimg.cc/nLL7Qnxj/19.png",
+          "https://i.postimg.cc/VNNMbzw0/20.png"
+        ],
+        chu: ""
+      },
+      {
+        ten: "Chương 4: Bí mật",
+        tomTat: "Tóm tắt chap 4: Đối mặt với lời thách thức 10 triệu Yên đầy mùi máu của lão già tài phiệt Kokonoe tại tòa nhà bỏ hoang, Baku lập tức bóc trần bản chất khát máu của lão, buộc gã ác nhân phải thả quái vật Rodem ra đe dọa, đồng thời kích hoạt tổ chức Kakerou và trọng tài Yakou Hikoichi chính thức xuất hiện để thiết lập ván cược trốn thoát sinh tử.",
+        anh: [
+          "https://i.postimg.cc/9MGDpkxs/bia999.png",
+          "https://i.postimg.cc/XJdH4rMB/1.png",
+          "https://i.postimg.cc/zvNdBq5y/2.png",
+          "https://i.postimg.cc/GtRM2br9/3.png",
+          "https://i.postimg.cc/wMzWv9Ht/4.png",
+          "https://i.postimg.cc/6qKH3Bw2/5.png",
+          "https://i.postimg.cc/G2hS82Jm/6.png",
+          "https://i.postimg.cc/9MFNRMtn/7.png",
+          "https://i.postimg.cc/Y9qyG9fP/8.png",
+          "https://i.postimg.cc/ydQpFHvX/9.png",
+          "https://i.postimg.cc/268Xb6F9/10.png",
+          "https://i.postimg.cc/pdxPSfRr/11.png",
+          "https://i.postimg.cc/HL2T1rkL/12.png",
+          "https://i.postimg.cc/q7LpHNvR/13.png",
+          "https://i.postimg.cc/mrwTWPg2/14.png",
+          "https://i.postimg.cc/d0BJchV3/15.png",
+          "https://i.postimg.cc/KYNmh18R/16.png",
+          "https://i.postimg.cc/Xv8n6rYZ/17.png"
+        ],
+        chu: ""
+      },
+      {
+        ten: "Chương 5: Giá trị của vật chất ",
+        tomTat: "Tóm tắt chap 5: Nhận ra ván cược đã được tổ chức Kakerou bảo chứng, Baku không những không bỏ chạy mà còn táo bạo nâng mức đặt cược, ép lão già Kokonoe phải đem chiếc thẻ thành viên quyền lực của tổ chức ra làm vật thế chấp, chính thức biến cuộc trốn chạy sinh tồn thành một canh bạc lật kèo đầy rủi ro nhằm mục đích săn tìm lại vinh quang tối cao đã mất.",
+        anh: [
+          "https://i.postimg.cc/9MGDpkxs/bia999.png",
+          "https://i.postimg.cc/k4z1MC4p/1.png",
+          "https://i.postimg.cc/C58vz2B6/2.png",
+          "https://i.postimg.cc/KjbTDppV/3.png",
+          "https://i.postimg.cc/tJb6Nvm9/4.png",
+          "https://i.postimg.cc/QCD7JYnD/5.png",
+          "https://i.postimg.cc/fysdfqgN/6.png",
+          "https://i.postimg.cc/SR49f1tk/7.png",
+          "https://i.postimg.cc/HnmM9vPY/8.png",
+          "https://i.postimg.cc/Y07FzDyS/99.png",
+          "https://i.postimg.cc/7h4zntQZ/10.png",
+          "https://i.postimg.cc/SN3S0YkS/11.png",
+          "https://i.postimg.cc/qMSJf64N/12.png",
+          "https://i.postimg.cc/bNWyXSpd/13.png",
+          "https://i.postimg.cc/MKN6kfqv/14.png",
+          "https://i.postimg.cc/CLXhynS5/15.png",
+          "https://i.postimg.cc/hP6DFQcd/16.png",
+          "https://i.postimg.cc/bNWyXSpn/17.png"
+        ],
+        chu: ""
+      },
+      {
+        ten: "Chương 6: Trò chơi trong căn nhà hoang",
+        tomTat: "Tóm tắt chap 6: TRÒ CHƠI BẮT ĐẦU!!! Khi trò chơi trốn thoát kích hoạt và thang máy bị ngắt, Baku lập tức nắm thóp tâm lý kẻ địch bằng cách giả vờ kiệt sức kéo Kaji leo bộ lên tầng thượng để tạo dấu vết giả; tại đây, anh chủ động lập mưu bảo Kaji nhảy xuống một lối ẩn nấp bí mật ngay sát rìa tường, qua đó đánh lừa hoàn toàn họng súng của toán lính tuần tra, đồng thời khiến trọng tài Yakou phải lên tiếng cảnh báo lão già Kokonoe rằng lão đã rơi vào cái bẫy tâm lý của 'Kẻ ăn lời nói dối'.",
+        anh: [
+          "https://i.postimg.cc/9MGDpkxs/bia999.png",
+          "https://i.postimg.cc/kGx4mjC2/1-20261004002633.png",
+          "https://i.postimg.cc/mZMhCrHy/2-20261004002728.png",
+          "https://i.postimg.cc/3rpWmwvZ/3-20261004002734.png",
+          "https://i.postimg.cc/dQdDr0y6/4-20261004002847.png",
+          "https://i.postimg.cc/1XptQWSq/5-20261004002857.png",
+          "https://i.postimg.cc/PfZNYqwS/6-20261004002906.png",
+          "https://i.postimg.cc/T2mhgPDk/7-20261004002910.png",
+          "https://i.postimg.cc/Wprtg4kW/8-20261004002914.png",
+          "https://i.postimg.cc/ryWzxprZ/9-20261004002919.png",
+          "https://i.postimg.cc/CMDdkKq3/10-20261004002924.png",
+          "https://i.postimg.cc/ryWzxp4X/11-20261004002928.png",
+          "https://i.postimg.cc/bwvtxh80/12-20261004005938.png",
+          "https://i.postimg.cc/RZbnGDVQ/13-20261004005943.png",
+          "https://i.postimg.cc/wjbsFGTh/14-20261004005950.png",
+          "https://i.postimg.cc/sg0ZKNDP/15-20261004005957.png",
+          "https://i.postimg.cc/QdnWSyxJ/16-20261004010004.png",
+          "https://i.postimg.cc/x1Fbg4TR/17-20261004010011.png",
+          "https://i.postimg.cc/MprjtFK9/18-20261004010015.png",
+          "https://i.postimg.cc/t4mVDMCr/19-20261004010022.png",
+          "https://i.postimg.cc/DwYb5Myp/200-20261004010027.png"
+        ],
+        chu: ""
+      },
+      {
+        ten: "Chương 7: Mọi thứ đều là một canh bạc",
+        tomTat: "Tóm tắt chap 7: Nhận ra tay súng tuần tra của gã tài phiệt đã dính bẫy và lùi sát rìa tầng thượng để ngắm bắn, Baku chủ động dùng tiền ra làm mồi nhử đàm phán nhằm phân tán sự chú ý; ngay lúc hắn định bóp cò, Kaji bất ngờ nhoài người ra từ chỗ ẩn nấp bí mật phía dưới barrier, dùng tay bóp nát hạ bộ của tên lính, giúp Baku đoạt súng và phát tín hiệu cảnh cáo gã tài phiệt qua bộ đàm.",
+        anh: [
+          "https://i.postimg.cc/9MGDpkxs/bia999.png",
+          "https://i.postimg.cc/YqGnc3RG/1-20261004103026.png",
+          "https://i.postimg.cc/28bcpwGZ/2-20261004103038.png",
+          "https://i.postimg.cc/8PJK8H4r/3-20261004103044.png",
+          "https://i.postimg.cc/7YGsvV97/4-20261004103226.png",
+          "https://i.postimg.cc/Gh870QKD/5-20261004103251.png",
+          "https://i.postimg.cc/pXhGNZCf/6-20261004103304.png",
+          "https://i.postimg.cc/yYgQqPjh/7-20261004103412.png",
+          "https://i.postimg.cc/15nCxHBp/8-20261004103510.png",
+          "https://i.postimg.cc/SN2T0rd7/9-20261004103612.png",
+          "https://i.postimg.cc/c4g9qmhB/10-20261004103803.png",
+          "https://i.postimg.cc/KvkqXNff/11-20261004103852.png",
+          "https://i.postimg.cc/3w4mNSyy/12-20261004105338.png",
+          "https://i.postimg.cc/DzJL0jWP/13-20261004105342.png",
+          "https://i.postimg.cc/LsYL5Cqt/14-20261004105509.png",
+          "https://i.postimg.cc/mrzCkXcN/15-20261004105526.png",
+          "https://i.postimg.cc/N09mFJyx/16-20261004105558.png",
+          "https://i.postimg.cc/CKBk5PZN/17-20261004105618.png"
+        ],
+        chu: ""
+      },
+      {
+        ten: "Chương 8: Bẻ gãy tinh thần",
+        tomTat: "Tóm tắt chap 8: Tuyệt vọng và khủng hoảng tột độ trước sự truy lùng tàn bạo của quái vật Marco đang điên cuồng tàn sát mọi thứ ở các tầng dưới, Kaji rơi vào trạng thái suy sụp tinh thần nghiêm trọng khi nhận ra cái chết đã cận kề, nhưng Baku vẫn giữ sự bình tĩnh đến lạnh người, anh dùng những lời nói sắc bén để vực dậy ý chí sinh tồn của Kaji, ép cậu phải đối mặt với thực tại nghiệt ngã nhằm chuẩn bị cho một kế hoạch phản công điên rồ tiếp theo.",
+        anh: [
+          "https://i.postimg.cc/9MGDpkxs/bia999.png",
+          "https://i.postimg.cc/W4HRN6Rp/1-20261004150249.png",
+          "https://i.postimg.cc/8C08pB85/2-20261005184448.png",
+          "https://i.postimg.cc/VNVyfByN/3-20261004150301.png",
+          "https://i.postimg.cc/0NBgkdgy/4-20261004150706.png",
+          "https://i.postimg.cc/k5prJFrG/5-20261004151624.png",
+          "https://i.postimg.cc/mr5xLNx1/6-20261004164612.png",
+          "https://i.postimg.cc/N0zhs7hT/7-20261004164704.png",
+          "https://i.postimg.cc/ZqMkbFkN/8-20261005184011.png",
+          "https://i.postimg.cc/d0xMsmMk/9-20261005184031.png",
+          "https://i.postimg.cc/tgM0qt0d/10-20261005184044.png",
+          "https://i.postimg.cc/HxphMdR8/11-20261005191219.png",
+          "https://i.postimg.cc/zB0PS4Y2/12-20261005191301.png",
+          "https://i.postimg.cc/TwCHqBvC/13.png",
+          "https://i.postimg.cc/sXw09bC0/14-20261005191339.png",
+          "https://i.postimg.cc/G2qSJ6nz/15-20261005191356.png",
+          "https://i.postimg.cc/hjp3bNRw/16-20261005191435.png",
+          "https://i.postimg.cc/d14SmgKM/17-20261005191509.png",
+          "https://i.postimg.cc/xCtFyBVw/18-20261005191525.png"
+        ],
+        chu: ""
+      },
+      {
+        ten: "Chương 9: Niềm vui giết chóc",
+        tomTat: "Tóm tắt chap 9: Lật ngược tình thế nhờ việc nhìn thấu thói quen tâm lý của kẻ địch, Baku đã phơi bày lớp ngụy trang và hạ gục một tay súng tinh nhuệ, đồng thời vô hiệu hóa hàng loạt bẫy chết người tại tầng 6 và 7 để biến khát vọng sát máu của lão già Kokonoe thành điểm yếu chí tử cho anh khai thác, trong khi trọng tài Yakou thẳng thừng chịu áp lực từ gã tài phiệt để bảo vệ tính công bằng cho ván cược sinh tử.",
+        anh: [
+          "https://i.postimg.cc/9MGDpkxs/bia999.png",
+          "https://i.postimg.cc/fbk0JHhk/1-20261006205403.png",
+          "https://i.postimg.cc/DZXJc8ZX/2-20261006205413.png",
+          "https://i.postimg.cc/5tGQvwxS/3-20261006205417.png",
+          "https://i.postimg.cc/N0V2T1gD/4-20261006205421.png",
+          "https://i.postimg.cc/bvMSbQzR/5-20261006205425.png",
+          "https://i.postimg.cc/QtT9qHt0/6-20261006205430.png",
+          "https://i.postimg.cc/MTQMYvT9/7-20261006205435.png",
+          "https://i.postimg.cc/wvmyk7vr/8-20261006205439.png",
+          "https://i.postimg.cc/zBgbkVBs/9-20261006205444.png",
+          "https://i.postimg.cc/KjhKpxks/10-20261006205448.png",
+          "https://i.postimg.cc/L5FqQ2Yb/11-20261006205452.png",
+          "https://i.postimg.cc/T1vyNf5v/12-20261006205454.png",
+          "https://i.postimg.cc/tJG1vpnH/13-20261006205458.png",
+          "https://i.postimg.cc/5yWHKbQf/14-20261006205501.png",
+          "https://i.postimg.cc/J0PCS5Y2/15-20261006211202.png",
+          "https://i.postimg.cc/05fv695X/16-20261006211205.png",
+          "https://i.postimg.cc/BZg38JZY/17-20261006211210.png",
+          "https://i.postimg.cc/05fv695C/18.png",
+          "https://i.postimg.cc/xjRQk9jg/19.png",
+          "https://i.postimg.cc/sDgr7b1N/cuoi-gioithieutap2.png"
+        ],
+        chu: ""
+      },
+      {
+        ten: "Chương 10: Bữa tiệc của những tiếng thét",
+        tomTat: "Tóm tắt chap 10: Bị săn đuổi gắt gao giữa các dãy hành lang, Kaji hoảng loạn vô tình làm rơi khẩu súng Beretta duy nhất vào tay một tên lính tuần tra của Kokonoe, đẩy cả hai vào tình thế ngàn cân treo sợi tóc; thế nhưng, Baku đã lập tức biến sự sơ hở đó thành một cái bẫy hoàn hảo, mưu trí bọc hậu xuất hiện ngay sau lưng gã truy đuổi, chĩa thẳng họng súng vào đầu hắn và ngạo nghễ dùng bộ đàm để chế giễu sự tự phụ của lão già tài phiệt .",
+        anh: [
+          "https://i.postimg.cc/9MGDpkxs/bia999.png",
+          "https://i.postimg.cc/Rqx97ZY8/bia2-20261006213839.png",
+          "https://i.postimg.cc/4nRZ6xM4/trochuyen2-000000003b7882069ab997a156a6b449.png",
+          "https://i.postimg.cc/QVZsQdPC/trang2-20261006214234.png",
+          "https://i.postimg.cc/L4Y13Q7P/trang7-20261006214246.png",
+          "https://i.postimg.cc/bwRQG6Vm/8-20261006223504.png",
+          "https://i.postimg.cc/R0sKdWBV/9-20261006223508.png",
+          "https://i.postimg.cc/R0sKdWBN/10-20261006223512.png",
+          "https://i.postimg.cc/bvCkgZhr/11-20261006223516.png",
+          "https://i.postimg.cc/LsCLDJpf/12-20261006223519.png",
+          "https://i.postimg.cc/vB49NGYW/13-20261006223535.png",
+          "https://i.postimg.cc/G24Y5b3w/14-20261006223539.png",
+          "https://i.postimg.cc/4ytcXwhy/15-20261006223545.png",
+          "https://i.postimg.cc/tJP69DVY/16-20261006223548.png",
+          "https://i.postimg.cc/GhwYX0Zj/17-20261006223553.png",
+          "https://i.postimg.cc/Cxw8VGMK/18-20261006223600.png",
+          "https://i.postimg.cc/mgVHZPhJ/19-20261006223931.png",
+          "https://i.postimg.cc/TPghLh3z/20-20261006230158.png",
+          "https://i.postimg.cc/25h3b35m/21-20261006230202.png",
+          "https://i.postimg.cc/N0mL9L0t/22-20261006230228.png",
+          "https://i.postimg.cc/5tLjYjtb/23-20261006230247.png",
+          "https://i.postimg.cc/fbmktkbM/24-20261006230251.png"
+        ],
+        chu: ""
+      },
+      {
+        ten: "Chương 11: Kẻ được mệnh danh là usogui",
+        tomTat: "Tóm tắt chap 11: Bầu không khí được đẩy lên cao trào khi tên trùm Kokonoe Tarou đem chiếc sọ người ra đe dọa để rồi rơi vào hoảng loạn trước lời tuyên bố từ người điều phối Yakou về danh tính thực sự của Madarame Baku chính là gã cờ bạc huyền thoại 'Kẻ Ăn Lời Nói Dối', khiến lão điên cuồng lật lọng và ra lệnh cho đám tay sai dùng vũ lực truy sát nhóm của Baku nhằm xóa sổ mối đe dọa.",
+        anh: [
+          "https://i.postimg.cc/9MGDpkxs/bia999.png",
+          "https://i.postimg.cc/c4BKRRQp/1-20261013220219.png",
+          "https://i.postimg.cc/ZKx988r1/2-20261013220223.png",
+          "https://i.postimg.cc/jdbwng7R/3-20261013220232.png",
+          "https://i.postimg.cc/sDrQG6hV/4-20261013220232.png",
+          "https://i.postimg.cc/pXHh5GFt/5-20261013220238.png",
+          "https://i.postimg.cc/28DbLcZp/6-20261013220243.png",
+          "https://i.postimg.cc/02sMKWJL/7-20261013220248.png",
+          "https://i.postimg.cc/kXm6R1th/8-20261013220254.png",
+          "https://i.postimg.cc/CLgBnPfc/9-20261013220305.png",
+          "https://i.postimg.cc/X7kZfff3/arak-arak-arak-20261013214704.png",
+          "https://i.postimg.cc/sDrQG6Zw/11-20261013220310.png",
+          "https://i.postimg.cc/tCjZnSVD/12-20261013220317.png",
+          "https://i.postimg.cc/sDrQG6Zc/13-20261013220334.png",
+          "https://i.postimg.cc/yxzC1r8j/file-0000000055c08206b0b7defefe7e9da9.png",
+          "https://i.postimg.cc/k4BVmGpr/15-20261013223312.png",
+          "https://i.postimg.cc/j5LWb2Fj/16-20261013223315.png",
+          "https://i.postimg.cc/fLJ3NyrR/17-20261013223318.png"
+        ],
+        chu: ""
+      },
+      {
+        ten: "Chương 12: Thức tỉnh",
+        tomTat: "Tóm tắt chap 12: Nhận ra lính lác thông thường không thể giải quyết được Baku, Kokonoe Tarou quyết định tung ra 'vũ khí bí mật' của mình. Lão ta tiến đến chỗ Marco — một thanh niên to lớn đang bị xích và giam giữ. Kokonoe đâm một cây kim tiêm vào cổ Marco, ép buộc anh ta thức tỉnh nhân cách thứ hai vô cùng tàn bạo mang tên 'Rodem' với mệnh lệnh tàn sát tất cả mọi người có mặt trong tòa nhà.",
+        anh: [
+          "https://i.postimg.cc/9MGDpkxs/bia999.png",
+          "https://i.postimg.cc/1zmYbMVc/1-20261017131334.png",
+          "https://i.postimg.cc/rpVY7gRG/2-20261017131342.png",
+          "https://i.postimg.cc/XvjDtxBw/3-20261017131346.png",
+          "https://i.postimg.cc/hGD3NMQT/4-20261017131358.png",
+          "https://i.postimg.cc/4xbS8jyw/5-20261017131405.png",
+          "https://i.postimg.cc/kgFpjLGs/6-20261017131452.png",
+          "https://i.postimg.cc/T3q4kB1j/7-20261017131458.png",
+          "https://i.postimg.cc/RZQDP2h7/8-20261017131503.png",
+          "https://i.postimg.cc/YCfsXT0W/9-20261017131509.png",
+          "https://i.postimg.cc/0ydBthjM/10-20261017131514.png",
+          "https://i.postimg.cc/NfXVXKcq/11-20261017133552.png",
+          "https://i.postimg.cc/7ZMWBjhb/12-20261017131524.png",
+          "https://i.postimg.cc/fRjrH1yz/13-20261017131532.png",
+          "https://i.postimg.cc/4xT0QXfm/14-20261017131540.png",
+          "https://i.postimg.cc/RZzYLvSS/15-20261017131546.png",
+          "https://i.postimg.cc/DwKNP7vw/16.png",
+          "https://i.postimg.cc/YCwPztr2/17.png"
+        ],
+        chu: ""
+      },
+      {
+        ten: "Chương 13: Mặt nạ khủng bố",
+        tomTat: "Tóm tắt chap 13: Rodem không còn phân biệt được ai là mục tiêu và ai là đồng minh, Hắn lao vào cấu xé và giết chóc một cách điên cuồng. Các thuộc hạ tay sai của Kokonoe Tarou lần lượt trở thành nạn nhân, bị Rodem bẻ gãy xương và hạ gục vô cùng dã man ngay trước mắt ông trùm. Nhưng Trái ngược hoàn toàn với sự khiếp sợ của Kaji, Madarame Baku vẫn giữ được sự bình tĩnh đến lạnh lùng. Thay vì tìm đường chạy trốn khỏi tòa nhà một cách vô vọng, Baku bắt đầu quan sát, phân tích hành vi độc hại của Rodem và chuẩn bị tâm lý cho một kế hoạch đối phó mạo hiểm tiếp theo.",
+        anh: [
+          "https://i.postimg.cc/9MGDpkxs/bia999.png",
+          "https://i.postimg.cc/Bv0pNKhH/1-20261018112059.png",
+          "https://i.postimg.cc/vmshXVPV/2-20261018112105.png",
+          "https://i.postimg.cc/R0BdGHPt/3-20261018112205.png",
+          "https://i.postimg.cc/TP60QDkW/4-20261018112218.png",
+          "https://i.postimg.cc/9fhb17xw/5-20261018112225.png",
+          "https://i.postimg.cc/nLJ2TDds/6-20261018112232.png",
+          "https://i.postimg.cc/bvhgLt6d/7-20261018112320.png",
+          "https://i.postimg.cc/FK4pGLP7/8-20261018112326.png",
+          "https://i.postimg.cc/g0Ws4ZMJ/9-20261018112333.png",
+          "https://i.postimg.cc/9fhb17xf/10-20261018112338.png",
+          "https://i.postimg.cc/25DGTZHk/11-20261018112345.png",
+          "https://i.postimg.cc/25DGTZHz/12-20261018112349.png",
+          "https://i.postimg.cc/LspDv1y2/13-20261018112355.png",
+          "https://i.postimg.cc/bvhgLt6h/14-20261018112415.png",
+          "https://i.postimg.cc/YSHR8WXw/15-20261018112420.png",
+          "https://i.postimg.cc/DzT65XCh/16-20261018112506.png",
+          "https://i.postimg.cc/FK4pGLPX/17-20261018112512.png",
+          "https://i.postimg.cc/nLJ2TD3g/18-20261018112518.png"
+        ],
+        chu: ""
+      },
+      {
+        ten: "Chương 14: Vượt siêu chướng ngại",
+        tomTat: "Tóm tắt chap 14: Sự thật về Marco (Rodem) Yakou Hikoichi biết được một sự thật tàn nhẫn, Kokonoe Tarou (ông trùm bắt cóc) đã có được sức mạnh quái vật của 'Rodem' bằng cách lợi dụng và thí nghiệm lên chính con trai ruột của lão là Marco và hồi tưởng về quá khứ chấn động khi Madarame Baku (Usogui) dũng cảm thách thức thủ lĩnh tối cao của tổ chức Kakerou là Kiruma Souichi trong trận đại chiến 'Surpassing the Leader' nhằm chiếm quyền kiểm soát toàn bộ tổ chức, nhưng Baku đã phải nếm trải thất bại thảm hại nhất cuộc đời mình khi mọi kế hoạch thao túng kết quả của anh đều bị đối phương nhìn thấu và lật ngược tình thế một cách tàn nhẫn, tuy nhiên trận thua đau đớn ấy thực chất lại là một nước đi chiến lược vô cùng tinh vi được anh tính toán trước để chuẩn bị cho một kế hoạch phục thù vĩ đại hơn trong tương lai.",
+        anh: [
+          "https://i.postimg.cc/9MGDpkxs/bia999.png",
+          "https://i.postimg.cc/WzrY2F7d/1-20261018154030.png",
+          "https://i.postimg.cc/C5DrFB4d/2-20261018154035.png",
+          "https://i.postimg.cc/j2N3swh5/3-20261018154041.png",
+          "https://i.postimg.cc/4yt2J713/4-20261018154050.png",
+          "https://i.postimg.cc/VvMZYrFk/5-20261018154055.png",
+          "https://i.postimg.cc/cCYksgcx/6-20261018154101.png",
+          "https://i.postimg.cc/yx9pVgTs/7-20261018154106.png",
+          "https://i.postimg.cc/90TgWRBh/8-20261018154114.png",
+          "https://i.postimg.cc/j2N3swhr/9-20261018154118.png",
+          "https://i.postimg.cc/mDK6fN72/10-20261018154128.png",
+          "https://i.postimg.cc/j5Bk0Qyq/11-20261018154133.png",
+          "https://i.postimg.cc/C196THbF/12-20261018154138.png",
+          "https://i.postimg.cc/sXb0d95s/13-20261018154145.png",
+          "https://i.postimg.cc/LXG0KBLG/14-20261018154152.png",
+          "https://i.postimg.cc/B6Rw9cHk/15-20261018154157.png",
+          "https://i.postimg.cc/HxFPD4Xf/16-20261018154202.png",
+          "https://i.postimg.cc/W3xfL6gB/17-20261018154208.png",
+          "https://i.postimg.cc/50DkdqL7/18-20261018154213.png"
+        ],
+        chu: ""
+      },
+      {
+        ten: "Chương 15: Kế hoạch B",
+        tomTat: "Tóm tắt chap 15: Khi con quái vật Rodem điên cuồng áp sát dựa trên thiết bị định vị bí mật, Madarame Baku đã nhanh chóng nhận diện hiểm cảnh để chủ động hủy bỏ chiến thuật cũ và kích hoạt Kế hoạch B, quyết đoán dẫn dắt Kaji tháo chạy ngoạn mục lên tầng 6 của tòa nhà bỏ hoang, đồng thời khép lại chương truyện bằng triết lý nhân sinh sâu sắc rằng cuộc đời chính là một canh bạc tối thượng mà không một ai có thể nắm chắc phần thắng, qua đó thể hiện bản lĩnh lạnh lùng cùng tư duy dám đặt cược cả mạng sống để lật ngược thế cờ trước những nghịch cảnh bất khả thi nhất.",
+        anh: [
+          "https://i.postimg.cc/9MGDpkxs/bia999.png",
+          "https://i.postimg.cc/0j4bjHzL/1-20261018231318.png",
+          "https://i.postimg.cc/tJJsXH45/2-20261018231323.png",
+          "https://i.postimg.cc/tJJsXH4h/3-20261018231327.png",
+          "https://i.postimg.cc/hjpJWGcv/4-20261018231331.png",
+          "https://i.postimg.cc/4dBKk3ss/5-20261018231336.png",
+          "https://i.postimg.cc/PxtLRDst/6-20261018231340.png",
+          "https://i.postimg.cc/DZ2WMGk3/7-20261018231345.png",
+          "https://i.postimg.cc/rm8dP46f/8-20261018231349.png",
+          "https://i.postimg.cc/ydVJbRqv/9-20261018231353.png",
+          "https://i.postimg.cc/ZqPBHcQf/10-20261018231356.png",
+          "https://i.postimg.cc/tgdZk5ch/11-20261018231359.png",
+          "https://i.postimg.cc/K8MgkFr6/12-20261018231403.png",
+          "https://i.postimg.cc/pX7FLy8D/13-20261018231407.png",
+          "https://i.postimg.cc/gcgh1g2M/14-20261018231411.png",
+          "https://i.postimg.cc/v80nC0ZC/15-20261018231415.png",
+          "https://i.postimg.cc/tRB68BgG/16-20261018231418.png",
+          "https://i.postimg.cc/wM4sJjGf/17-20261018231422.png",
+          "https://i.postimg.cc/5ys833XJ/18-20261018231427.png"
+        ],
+        chu: ""
+      }
+    ];
+
+    document.getElementById("bia-truyen").src = thongTinTruyen.bia;
+    document.getElementById("ten-truyen").innerText = thongTinTruyen.ten;
+    document.getElementById("tac-gia").innerText = thongTinTruyen.tacGia;
+    document.getElementById("the-loai").innerText = thongTinTruyen.theLoai;
+    document.getElementById("tom-tat-truyen").innerText = "Tóm tắt: " + thongTinTruyen.tomTat;
+
+    let chapHienTai = 0;
+    const listEl = document.getElementById("list-chap");
+    danhSachChap.forEach((chap, index) => {
+      const btn = document.createElement("button");
+      btn.className = "item-chap";
+      btn.innerHTML = `<span>${chap.ten}</span><span style="color:#ff4757;font-size:13px;">Đọc →</span>`;
+      btn.onclick = () => moChap(index);
+      listEl.appendChild(btn);
+    });
+
+    function capNhatNutDieuHuong(index) {
+      document.querySelectorAll(".btn-truoc").forEach(b => b.disabled = (index === 0));
+      document.querySelectorAll(".btn-sau").forEach(b => {
+        b.disabled = (index === danhSachChap.length - 1);
+        b.innerText = (index === danhSachChap.length - 1) ? "Hết chap" : "Chap sau →";
+      });
+    }
+
+    function moChap(index) {
+      chapHienTai = index;
+      const chap = danhSachChap[index];
+      document.getElementById("man-hinh-muc-luc").style.display = "none";
+      document.getElementById("man-hinh-doc").style.display = "block";
+      document.getElementById("tieu-de-chap").innerText = chap.ten;
+      capNhatNutDieuHuong(index);
+
+      const khung = document.getElementById("noi-dung-tranh");
+      khung.innerHTML = "";
+
+      if (chap.tomTat) {
+        const divTomTat = document.createElement("div");
+        divTomTat.className = "tom-tat-chap";
+        divTomTat.innerText = chap.tomTat;
+        khung.appendChild(divTomTat);
+      }
+
+      if (chap.anh && chap.anh.length > 0) {
+        chap.anh.forEach(link => {
+          const img = document.createElement("img");
+          img.src = link;
+          img.alt = chap.ten;
+          khung.appendChild(img);
+        });
+      }
+      if (chap.chu) {
+        const div = document.createElement("div");
+        div.className = "noi-dung-chu";
+        div.innerText = chap.chu;
+        khung.appendChild(div);
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function quayLaiMucLuc() {
+      document.getElementById("man-hinh-doc").style.display = "none";
+      document.getElementById("man-hinh-muc-luc").style.display = "block";
+    }
+
+    function chuyenChap(buoc) {
+      const moi = chapHienTai + buoc;
+      if (moi >= 0 && moi < danhSachChap.length) moChap(moi);
+    }
+  </script>
+</body>
+</html>
