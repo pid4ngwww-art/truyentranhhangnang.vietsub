@@ -1,0 +1,26 @@
+window.DU_LIEU_ANH_CHAP = window.DU_LIEU_ANH_CHAP || {};
+window.DU_LIEU_ANH_CHAP[10] = [
+  "https://i.postimg.cc/9MGDpkxs/bia999.png",
+  "https://i.postimg.cc/N0rBNkxF/Screenshot-2026-12-08-23-10-27-30-be80aec1db9a2b53c9d399db0c602181.jpg",
+  "https://i.postimg.cc/Rqx97ZY8/bia2-20261006213839.png",
+  "https://i.postimg.cc/4nRZ6xM4/trochuyen2-000000003b7882069ab997a156a6b449.png",
+  "https://i.postimg.cc/QVZsQdPC/trang2-20261006214234.png",
+  "https://i.postimg.cc/L4Y13Q7P/trang7-20261006214246.png",
+  "https://i.postimg.cc/bwRQG6Vm/8-20261006223504.png",
+  "https://i.postimg.cc/R0sKdWBV/9-20261006223508.png",
+  "https://i.postimg.cc/R0sKdWBN/10-20261006223512.png",
+  "https://i.postimg.cc/bvCkgZhr/11-20261006223516.png",
+  "https://i.postimg.cc/LsCLDJpf/12-20261006223519.png",
+  "https://i.postimg.cc/vB49NGYW/13-20261006223535.png",
+  "https://i.postimg.cc/G24Y5b3w/14-20261006223539.png",
+  "https://i.postimg.cc/4ytcXwhy/15-20261006223545.png",
+  "https://i.postimg.cc/tJP69DVY/16-20261006223548.png",
+  "https://i.postimg.cc/GhwYX0Zj/17-20261006223553.png",
+  "https://i.postimg.cc/Cxw8VGMK/18-20261006223600.png",
+  "https://i.postimg.cc/mgVHZPhJ/19-20261006223931.png",
+  "https://i.postimg.cc/TPghLh3z/20-20261006230158.png",
+  "https://i.postimg.cc/25h3b35m/21-20261006230202.png",
+  "https://i.postimg.cc/N0mL9L0t/22-20261006230228.png",
+  "https://i.postimg.cc/5tLjYjtb/23-20261006230247.png",
+  "https://i.postimg.cc/fbmktkbM/24-20261006230251.png"
+];
