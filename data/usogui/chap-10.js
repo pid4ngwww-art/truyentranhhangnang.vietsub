@@ -1,7 +1,7 @@
 window.DU_LIEU_ANH_CHAP = window.DU_LIEU_ANH_CHAP || {};
 window.DU_LIEU_ANH_CHAP[10] = [
   "https://i.postimg.cc/9MGDpkxs/bia999.png",
-  "https://i.postimg.cc/N0rBNkxF/Screenshot-2026-12-08-23-10-27-30-be80aec1db9a2b53c9d399db0c602181.jpg",
+  "https://files.catbox.moe/wa46gk.jpg",
   "https://i.postimg.cc/Rqx97ZY8/bia2-20261006213839.png",
   "https://i.postimg.cc/4nRZ6xM4/trochuyen2-000000003b7882069ab997a156a6b449.png",
   "https://i.postimg.cc/QVZsQdPC/trang2-20261006214234.png",
