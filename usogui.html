@@ -27,6 +27,52 @@
     .dieu-huong { display: flex; justify-content: space-between; gap: 8px; margin: 20px 0; }
     .nut { background-color: #ff4757; color: white; padding: 10px 14px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
     .nut:disabled { background-color: #444; color: #888; cursor: not-allowed; }
+        /* Làm mượt ảnh & giữ khung chống nhảy trang */
+    .trang-truyen-wrap {
+      width: 100%;
+      min-height: 65vh;
+      background: linear-gradient(110deg, #1b1b1b 30%, #262626 50%, #1b1b1b 70%);
+      background-size: 200% 100%;
+      animation: hieu-ung-cho 1.4s infinite linear;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 5px;
+      border-radius: 4px;
+    }
+
+    .trang-truyen-wrap.da-tai {
+      min-height: unset;
+      background: none;
+      animation: none;
+    }
+
+    .trang-truyen-wrap img {
+      width: 100%;
+      display: block;
+      border-radius: 4px;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .trang-truyen-wrap img.hien-thi {
+      opacity: 1;
+    }
+
+    .nut-thu-lai {
+      margin: 25px 0;
+      padding: 10px 16px;
+      background: #2a2a2a;
+      color: #fff;
+      border: 1px solid #ff4757;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    @keyframes hieu-ung-cho {
+      to { background-position-x: -200%; }
+    }
   </style>
 </head>
 <body>
@@ -218,6 +264,42 @@
       });
     }
 
+        function taiAnhMuot(img, urlGoc) {
+      if (img.dataset.src) {
+        img.src = img.dataset.src;
+        delete img.dataset.src;
+      }
+
+      const hoanTat = () => {
+        img.parentElement?.classList.add("da-tai");
+        img.classList.add("hien-thi");
+      };
+
+      if (img.complete && img.naturalWidth > 0) {
+        img.decode ? img.decode().then(hoanTat).catch(hoanTat) : hoanTat();
+      } else {
+        img.onload = () => {
+          img.decode ? img.decode().then(hoanTat).catch(hoanTat) : hoanTat();
+        };
+        img.onerror = () => {
+          const wrap = img.parentElement;
+          wrap.classList.add("da-tai");
+          img.style.display = "none";
+
+          const btnThuLai = document.createElement("button");
+          btnThuLai.className = "nut-thu-lai";
+          btnThuLai.textContent = `Lỗi tải ${img.alt} — Bấm tải lại`;
+          btnThuLai.onclick = () => {
+            btnThuLai.remove();
+            wrap.classList.remove("da-tai");
+            img.style.display = "block";
+            img.src = `${urlGoc}?t=${Date.now()}`;
+          };
+          wrap.appendChild(btnThuLai);
+        };
+      }
+    }
+
     function hienThiNoiDung(khung, chap, dsAnh) {
       khung.innerHTML = "";
 
@@ -229,12 +311,34 @@
       }
 
       if (dsAnh && dsAnh.length > 0) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const img = entry.target;
+            taiAnhMuot(img, img.dataset.urlGoc);
+            obs.unobserve(img);
+          });
+        }, { rootMargin: "1500px 0px" });
+
         dsAnh.forEach((link, idx) => {
+          const wrap = document.createElement("div");
+          wrap.className = "trang-truyen-wrap";
+
           const img = document.createElement("img");
-          img.src = link;
           img.alt = `${chap.ten} - Trang ${idx + 1}`;
-          img.loading = "lazy";
-          khung.appendChild(img);
+          img.decoding = "async";
+          img.dataset.urlGoc = link;
+
+          wrap.appendChild(img);
+          khung.appendChild(wrap);
+
+          if (idx < 3) {
+            img.src = link;
+            taiAnhMuot(img, link);
+          } else {
+            img.dataset.src = link;
+            observer.observe(img);
+          }
         });
       }
 
@@ -244,7 +348,7 @@
         div.innerText = chap.chu;
         khung.appendChild(div);
       }
-    }
+        }
 
     async function moChap(index, capNhatUrl = true) {
       chapHienTai = index;
