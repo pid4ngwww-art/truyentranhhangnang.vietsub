@@ -73,6 +73,19 @@
     @keyframes hieu-ung-cho {
       to { background-position-x: -200%; }
     }
+        .dieu-huong-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      background: rgba(18, 18, 18, 0.92);
+      backdrop-filter: blur(6px);
+      padding: 8px 0;
+      transition: transform 0.25s ease;
+    }
+
+    .dieu-huong-sticky.an-di {
+      transform: translateY(-100%);
+    }
   </style>
 </head>
 <body>
@@ -101,7 +114,7 @@
 
     <!-- PHẦN 2: KHUNG ĐỌC TRUYỆN -->
     <div id="man-hinh-doc" class="khung-doc">
-      <div class="dieu-huong">
+      <div class="dieu-huong dieu-huong-sticky">
         <button class="nut" onclick="quayLaiMucLuc()">☰ Mục lục</button>
         <button class="nut btn-truoc" onclick="chuyenChap(-1)">← Chap trước</button>
         <button class="nut btn-sau" onclick="chuyenChap(1)">Chap sau →</button>
@@ -402,6 +415,20 @@
         if (idx !== -1) moChap(idx, false);
       }
     })();
+        let viTriCuonCu = window.scrollY;
+    window.addEventListener("scroll", () => {
+      const thanhMenu = document.querySelector(".dieu-huong-sticky");
+      if (!thanhMenu) return;
+
+      const viTriHienTai = window.scrollY;
+      if (viTriHienTai > viTriCuonCu && viTriHienTai > 150) {
+        thanhMenu.classList.add("an-di");
+      } else {
+        thanhMenu.classList.remove("an-di");
+      }
+      viTriCuonCu = viTriHienTai;
+    }, { passive: true });
+    
   </script>
 </body>
 </html>
