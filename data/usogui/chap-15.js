@@ -9,7 +9,7 @@ window.DU_LIEU_ANH_CHAP[15] = [
   "https://i.postimg.cc/PxtLRDst/6-20261018231340.png",
   "https://i.postimg.cc/DZ2WMGk3/7-20261018231345.png",
   "https://i.postimg.cc/rm8dP46f/8-20261018231349.png",
-  "https://i.postimg.cc/ydVJbRqv/9-20261018231353.png",
+  "https://files.catbox.moe/5fm7fy.jpg",
   "https://i.postimg.cc/ZqPBHcQf/10-20261018231356.png",
   "https://i.postimg.cc/tgdZk5ch/11-20261018231359.png",
   "https://i.postimg.cc/K8MgkFr6/12-20261018231403.png",
