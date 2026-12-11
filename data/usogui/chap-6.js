@@ -6,7 +6,7 @@ window.DU_LIEU_ANH_CHAP[6] = [
 "https://files.catbox.moe/utfwzl.jpg",
 "https://files.catbox.moe/qag8yi.jpg",
 "https://files.catbox.moe/rxhywx.jpg",
-"https://files.catbox.moe/9tdw60.jpg",
+"https://files.catbox.moe/r153s4.jpg",
 "https://files.catbox.moe/tzm5gj.jpg",
 "https://files.catbox.moe/20sv3v.jpg",
 "https://files.catbox.moe/5yif40.jpg",
